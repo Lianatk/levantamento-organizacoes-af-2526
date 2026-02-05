@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Levantamento de Organizações da Agricultura Familiar - Mapas Interativos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card p {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .maps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .map-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .map-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+        }
+        
+        .map-header {
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .map-header h2 {
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+        
+        .map-info {
+            padding: 15px 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .map-info p {
+            margin-bottom: 8px;
+        }
+        
+        .map-link {
+            display: block;
+            padding: 12px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+        
+        .map-link:hover {
+            background: #764ba2;
+        }
+        
+        .legend {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .legend h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .legend-color {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #333;
+            margin-right: 10px;
+            border-radius: 3px;
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗺️ Levantamento de Organizações da Agricultura Familiar</h1>
+            <p>Mapas Interativos - Abrangência Territorial 2025</p>
+        </header>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <h3>153</h3>
+                <p>Entrevistas Realizadas</p>
+            </div>
+            <div class="stat-card">
+                <h3>5</h3>
+                <p>Estados Mapeados</p>
+            </div>
+            <div class="stat-card">
+                <h3>~100</h3>
+                <p>Municípios</p>
+            </div>
+        </div>
+        
+        <div class="legend">
+            <h3>📋 Legenda de Cores</h3>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #d73027;"></div>
+                <span><strong>Vermelho:</strong> 4 ou mais entrevistas</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #fc8d59;"></div>
+                <span><strong>Laranja:</strong> 2-3 entrevistas</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #fee090;"></div>
+                <span><strong>Amarelo:</strong> 1 entrevista</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #e0f3f8;"></div>
+                <span><strong>Azul claro:</strong> Sem entrevistas</span>
+            </div>
+        </div>
+        
+        <div class="maps-grid">
+            <div class="map-card">
+                <div class="map-header">
+                    <h2>Bahia</h2>
+                </div>
+                <div class="map-info">
+                    <p><strong>34 entrevistas</strong></p>
+                    <p>26 municípios</p>
+                </div>
+                <a href="mapa_Bahia.html" class="map-link">Abrir Mapa</a>
+            </div>
+            
+            <div class="map-card">
+                <div class="map-header">
+                    <h2>Mato Grosso</h2>
+                </div>
+                <div class="map-info">
+                    <p><strong>14 entrevistas</strong></p>
+                    <p>14 municípios</p>
+                </div>
+                <a href="mapa_Mato_Grosso.html" class="map-link">Abrir Mapa</a>
+            </div>
+            
+            <div class="map-card">
+                <div class="map-header">
+                    <h2>Minas Gerais</h2>
+                </div>
+                <div class="map-info">
+                    <p><strong>23 entrevistas</strong></p>
+                    <p>23 municípios</p>
+                </div>
+                <a href="mapa_Minas_Gerais.html" class="map-link">Abrir Mapa</a>
+            </div>
+            
+            <div class="map-card">
+                <div class="map-header">
+                    <h2>Pará</h2>
+                </div>
+                <div class="map-info">
+                    <p><strong>38 entrevistas</strong></p>
+                    <p>38 municípios</p>
+                </div>
+                <a href="mapa_Pará.html" class="map-link">Abrir Mapa</a>
+            </div>
+            
+            <div class="map-card">
+                <div class="map-header">
+                    <h2>Rio Grande do Sul</h2>
+                </div>
+                <div class="map-info">
+                    <p><strong>44 entrevistas</strong></p>
+                    <p>44 municípios</p>
+                </div>
+                <a href="mapa_Rio_Grande_do_Sul.html" class="map-link">Abrir Mapa</a>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 - Levantamento de Organizações da Agricultura Familiar</p>
+            <p>Dados atualizados em: Fevereiro de 2025</p>
+        </footer>
+    </div>
+</body>
+</html>
